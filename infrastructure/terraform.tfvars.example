@@ -1,0 +1,29 @@
+aws_profile  = "your-aws-profile"
+project_name = "family-recipes"
+aws_region   = "us-east-1"
+environment  = "dev"
+alert_email  = "your-email@example.com"
+
+# Callback URLs for Cognito app client. The React app uses SRP auth (not hosted UI
+# redirects), so these are a Cognito client requirement but not functionally used.
+# Start with localhost only; add the CloudFront URL after the second Terraform pass.
+cognito_callback_urls = [
+  "http://localhost:5173"
+]
+
+# Self-signup disabled by default (admin must create users via CLI).
+# Set to true to let users register themselves. See README "User Management".
+# cognito_allow_self_signup = true
+
+embedding_model_id = "amazon.titan-embed-text-v2:0"
+
+# Set to true for new deployments to ensure globally unique S3 bucket names
+# unique_bucket_suffix = true
+
+# AgentCore naming (use underscores) - generates agent name: <prefix>_agent
+agent_name_prefix = "family_recipe"
+
+# From: make agent-status (or agentcore deploy output)
+# Leave empty or omit entirely on first pass -- the API module will skip
+# the AgentCore IAM policy until an ARN is provided.
+# agent_runtime_arn = "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/your_agent-xxxxxx"

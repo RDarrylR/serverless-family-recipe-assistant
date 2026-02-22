@@ -1,0 +1,69 @@
+# AgentCore configuration template
+# Generate the real config: make agent-config
+# Deployment-specific IDs (agent_id, agent_arn, memory_id, memory_arn) are
+# populated by the AgentCore CLI on first deploy.
+default_agent: __AGENT_NAME__
+agents:
+  __AGENT_NAME__:
+    name: __AGENT_NAME__
+    language: python
+    node_version: '20'
+    entrypoint: agent.py
+    deployment_type: direct_code_deploy
+    runtime_type: PYTHON_3_13
+    platform: linux/arm64
+    container_runtime: docker
+    source_path: null
+    aws:
+      execution_role: null
+      execution_role_auto_create: true
+      account: null
+      region: __AWS_REGION__
+      ecr_repository: null
+      ecr_auto_create: false
+      s3_path: null
+      s3_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+        network_mode_config: null
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+      lifecycle_configuration:
+        idle_runtime_session_timeout: null
+        max_lifetime: null
+    bedrock_agentcore:
+      agent_id: null
+      agent_arn: null
+      agent_session_id: null
+    codebuild:
+      project_name: null
+      execution_role: null
+      source_bucket: null
+    memory:
+      mode: STM_ONLY
+      memory_id: null
+      memory_arn: null
+      memory_name: __MEMORY_NAME__
+      event_expiry_days: 30
+      first_invoke_memory_check_done: false
+      was_created_by_toolkit: false
+    identity:
+      credential_providers: []
+      workload: null
+    aws_jwt:
+      enabled: false
+      audiences: []
+      signing_algorithm: ES384
+      issuer_url: null
+      duration_seconds: 300
+    # IAM auth only (Lambda uses SigV4 to invoke AgentCore).
+    # The AgentCore CLI doesn't support iamAuthorizer directly;
+    # the authorizer was removed via: aws bedrock-agentcore update-agent-runtime
+    authorizer_configuration: null
+    request_header_configuration: null
+    oauth_configuration: null
+    api_key_env_var_name: null
+    api_key_credential_provider_name: null
+    is_generated_by_agentcore_create: false

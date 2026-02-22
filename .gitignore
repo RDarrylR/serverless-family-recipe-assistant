@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables
+.env
+
+# Terraform
+infrastructure/.terraform/
+infrastructure/.terraform.lock.hcl
+infrastructure/*.tfstate
+infrastructure/*.tfstate.*
+infrastructure/*.tfplan
+infrastructure/terraform.tfvars
+
+# Data (processed recipes are large, keep in S3)
+data/processed/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Lambda deployment packages
+lambda/**/*.zip
+.build/
+infrastructure/modules/api/.build/
+
+# AgentCore
+agent/.bedrock_agentcore.yaml
+agent/.bedrock_agentcore/
+agent/dependencies.hash
+agent/dependencies.zip
+
+
+# Ruff
+.ruff_cache/
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# USDA API cache
+data/.usda-cache.json
+

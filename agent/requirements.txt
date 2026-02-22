@@ -1,0 +1,6 @@
+boto3>=1.35.0
+strands-agents[otel]>=0.1.0
+bedrock-agentcore>=0.1.0
+bedrock-agentcore-starter-toolkit>=0.2.0
+requests>=2.31.0
+aws-opentelemetry-distro>=0.10.0
